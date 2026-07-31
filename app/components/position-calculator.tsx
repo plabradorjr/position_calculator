@@ -370,20 +370,19 @@ function Field({
         ? "focus-within:border-emerald-500/60"
         : "focus-within:border-zinc-500";
 
-  // The typed figure carries the same colour as its marker on the ladder and
-  // its result card, so stop and target read at a glance.
-  const accentText =
+  // Only the label is tinted — the digits stay neutral across every field.
+  const accentLabel =
     accent === "rose"
-      ? "text-rose-400 caret-rose-400"
+      ? "text-rose-300"
       : accent === "emerald"
-        ? "text-emerald-400 caret-emerald-400"
-        : "text-zinc-100";
+        ? "text-emerald-300"
+        : "text-zinc-300";
 
   return (
     <div>
       <label
         htmlFor={id}
-        className="flex items-baseline gap-2 text-sm text-zinc-300"
+        className={`flex items-baseline gap-2 text-sm ${accentLabel}`}
       >
         {label}
         {hint && <span className="text-xs text-zinc-600">{hint}</span>}
@@ -403,7 +402,7 @@ function Field({
           onChange={(event) => onChange(event.target.value)}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={`w-full bg-transparent px-3 py-2.5 font-mono outline-none placeholder:text-zinc-700 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${accentText}`}
+          className="w-full bg-transparent px-3 py-2.5 font-mono text-zinc-100 outline-none placeholder:text-zinc-700 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           placeholder={placeholder}
         />
         {suffix && (
