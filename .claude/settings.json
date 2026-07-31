@@ -3,7 +3,9 @@
     "allow": [
       "Bash(npm run *)",
       "Bash(xargs kill)",
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "Bash(curl -s http://localhost:3666 -o /private/tmp/claude-501/-Volumes-PNY-500GB-Documents-PROJECTS-position-calculator/71e1ed09-29b7-4b04-8d00-3e63573bec55/scratchpad/b.html)",
+      "Bash(python3 -)"
     ]
   }
 }

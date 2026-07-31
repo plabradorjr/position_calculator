@@ -87,7 +87,7 @@ export function PriceLadder({
         />
         <Marker
           left={pos(takeProfit)}
-          label="Target"
+          label="Take profit"
           value={takeProfit}
           side="below"
           color="text-emerald-400"

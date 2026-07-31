@@ -144,7 +144,7 @@ export function PositionCalculator() {
           />
           <Field
             id="take-profit"
-            label="Target price"
+            label="Take profit"
             value={takeProfit}
             onChange={setTakeProfit}
             error={errorFor(takeProfit, errors.takeProfit)}
@@ -363,12 +363,13 @@ function Field({
   placeholder = "0.00",
   accent,
 }: FieldProps) {
-  const accentRing =
+  // Stop and take-profit keep a tinted border at rest, brightening on focus.
+  const accentBorder =
     accent === "rose"
-      ? "focus-within:border-rose-500/60"
+      ? "border-rose-400/40 focus-within:border-rose-400/80"
       : accent === "emerald"
-        ? "focus-within:border-emerald-500/60"
-        : "focus-within:border-zinc-500";
+        ? "border-emerald-400/40 focus-within:border-emerald-400/80"
+        : "border-zinc-800 focus-within:border-zinc-500";
 
   // Only the label is tinted — the digits stay neutral across every field.
   const accentLabel =
@@ -389,7 +390,7 @@ function Field({
       </label>
       <div
         className={`mt-1.5 flex items-center rounded-lg border bg-zinc-950/60 transition ${
-          error ? "border-rose-500/60" : `border-zinc-800 ${accentRing}`
+          error ? "border-rose-500" : accentBorder
         }`}
       >
         <input
